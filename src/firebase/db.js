@@ -6,8 +6,11 @@ import { doc,
     query, 
     where,
     addDoc
-     } from 'firebase/firestore'
+        } from 'firebase/firestore'
 import { app } from './config'
+import toast from 'react-hot-toast'
+
+
 const db = getFirestore(app)
 
 export async function getCollection (collectionName, set) {
@@ -47,10 +50,12 @@ export const getProductDetail = async (id, set) => {
 }
 
 
+export const createOrder = async (order) => {
+    try {
+    const docRef = await addDoc(collection(db, "orders"), order)
 
-
-export const createOrder=async(order)=>{
-const docRef = await addDoc(collection(db, "orders"),order );
-console.log("Document written with ID: ", docRef.id);
+    toast(`Muchas gracias por tu compra 😁. El ID de tu orden es: ${docRef.id}`)
+    } catch (error) {
+    toast.error(`Ocurrio un error al intentar crear tu orden de compra ${error.message}`)
+    }
 }
-
